@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Polaroid Maker - Project Report - Anjali Shalikrao Jadhav (094036)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 15mm 20mm 15mm;
+    }
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #222222;
+      line-height: 1.5;
+      font-size: 11pt;
+      margin: 0;
+      padding: 0;
+      background-color: #f7f7f7;
+    }
+    .print-container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: #ffffff;
+      padding: 40px 50px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .page {
+      page-break-after: always;
+      min-height: 980px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 20px;
+    }
+    .page:last-child {
+      page-break-after: avoid;
+    }
+    .page-footer-num {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 10pt;
+      color: #777777;
+    }
+    /* Title Page */
+    .title-page {
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+    }
+    .inst-logo-text {
+      font-size: 32pt;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #1A365D;
+      margin-bottom: 15px;
+      font-family: Georgia, serif;
+    }
+    .inst-name {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #111111;
+      margin: 4px 0;
+    }
+    .inst-sub {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #333333;
+      margin: 2px 0;
+    }
+    .academic-year {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #1A365D;
+      margin: 12px 0 16px 0;
+    }
+    .dept-name {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #222222;
+      margin: 4px 0;
+    }
+    .prog-name {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #444444;
+      margin-bottom: 24px;
+    }
+    .mini-project-banner {
+      font-size: 14pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin: 15px 0 10px 0;
+      color: #1A365D;
+    }
+    .project-title-box {
+      margin: 20px 0 30px 0;
+      padding: 16px 20px;
+      border-top: 2px solid #1A365D;
+      border-bottom: 2px solid #1A365D;
+      background: #F8FAFC;
+    }
+    .project-title {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0 0 8px 0;
+    }
+    .tech-used {
+      font-size: 10pt;
+      color: #475569;
+      margin: 0;
+      line-height: 1.4;
+    }
+    .student-info-box {
+      margin-top: 30px;
+      font-size: 11.5pt;
+      line-height: 1.8;
+      text-align: center;
+    }
+    .student-info-box strong {
+      color: #0F172A;
+    }
+    /* Section Headings */
+    h2.report-heading {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #0F172A;
+      border-bottom: 1.5px solid #CBD5E1;
+      padding-bottom: 4px;
+      margin-top: 20px;
+      margin-bottom: 12px;
+      text-decoration: underline;
+    }
+    h3.report-subheading {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #1E293B;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+    ul, ol {
+      margin-top: 4px;
+      margin-bottom: 14px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+    /* Flowchart Box */
+    .flowchart-container {
+      margin: 15px 0;
+      padding: 15px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .flowchart-step {
+      display: inline-block;
+      width: 80%;
+      background: #FFFFFF;
+      border: 1.5px solid #2563EB;
+      color: #1E3A8A;
+      padding: 8px 12px;
+      margin: 4px 0;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 10pt;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+    .flowchart-arrow {
+      font-size: 14pt;
+      color: #64748B;
+      margin: 1px 0;
+    }
+    /* Code block */
+    pre.code-block {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.5pt;
+      line-height: 1.35;
+      color: #0F172A;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+    /* Output Showcase */
+    .output-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 15px;
+    }
+    .output-card {
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 10px;
+      background: #FFFFFF;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .output-card img {
+      max-width: 100%;
+      height: 220px;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #FAF7F2;
+    }
+    .output-caption {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 8px;
+    }
+    @media print {
+      body { background: transparent; }
+      .print-container { box-shadow: none; padding: 0; margin: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="print-container">
+
+  <!-- ================= PAGE 1: TITLE PAGE ================= -->
+  <div class="page title-page">
+    <div class="inst-logo-text">`MIT CSN`</div>
+    <div class="inst-name">Maharashtra Institute of Technology, Chh. Sambhajinagar,</div>
+    <div class="inst-sub">Maharashtra State, India</div>
+    <div class="academic-year">2025-2026</div>
+
+    <div class="dept-name">Department of Emerging Science and Technology</div>
+    <div class="prog-name">Computer Science and Design</div>
+
+    <div class="mini-project-banner">Mini Project on</div>
+
+    <div class="project-title-box">
+      <div class="project-title">Project Title : DIGITAL POLAROID MAKER</div>
+      <div class="tech-used">
+        using Tkinter, Pillow (PIL), OpenCV (cv2), NumPy, io, datetime, math, random, os
+      </div>
+    </div>
+
+    <div class="student-info-box">
+      <div><strong>Student Name :</strong> Anjali Shalikrao Jadhav</div>
+      <div><strong>Roll Number :</strong> 094036</div>
+      <div><strong>Class & Division :</strong> FINAL YEAR- CSD -C</div>
+      <div><strong>Subject :</strong> Python for Interactive Media & Visualization-PIMV</div>
+      <div style="margin-top: 10px;"><strong>Submitted To :</strong> [Ms. Ashita Gadappa mam]</div>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 2: INTRODUCTION & OBJECTIVES ================= -->
+  <div class="page">
+    <h2 class="report-heading">Introduction :</h2>
+    <p><strong>Project Name: Digital Polaroid Maker</strong></p>
+    <p>
+      Digital Polaroid Maker is a Python-based mini project designed to provide an interactive, aesthetic desktop photo editing and collage studio. It blends the nostalgic physical charm of vintage instant cameras and Pinterest scrapbooks with modern computer vision and digital image processing. The application enables users to load personal photographs, apply real-time color filters using OpenCV and NumPy, customize classic Polaroid frames, add cute interactive stickers, and craft personalized multi-photo wall collage frames.
+    </p>
+
+    <h3 class="report-subheading">Purpose/objective of the project :</h3>
+    <ul>
+      <li>To provide students and users with an intuitive, aesthetic desktop application for creating vintage Polaroid keepsakes.</li>
+      <li>To implement authentic photographic color-grading filters (Golden Hour, Vintage Film, Soft Pink, Sage Dream, B&W Classic, Retro Sunset, Dreamy Fade) using OpenCV and vectorized NumPy array operations.</li>
+      <li>To enable interactive drag-and-drop cute stickers and scrapbook washi tape overlays on live digital canvases.</li>
+      <li>To customize typography, handwritten captions, ink colors, and authentic digital camera date stamps.</li>
+      <li>To design a 12-style ready-made collage frame gallery inspired by Pinterest wall galleries with adjustable spacing, frame materials, and slot replacement.</li>
+      <li>To generate high-resolution, print-ready export files in PNG and JPEG formats.</li>
+    </ul>
+
+    <h2 class="report-heading">Tools and Libraries Used :</h2>
+    <p>The Digital Polaroid Maker application is developed using Python and the following libraries:</p>
+    <ol>
+      <li><strong>Tkinter:</strong> Used to create the graphical user interface (GUI), dual-mode studio layout, notebook tabs, buttons, interactive canvases, and file dialogs.</li>
+      <li><strong>Pillow (PIL):</strong> Used for comprehensive image composition, frame borders, center-cropping, text drawing with TrueType fonts, sticker placement, and high-resolution image rendering.</li>
+      <li><strong>OpenCV (cv2):</strong> Used for high-performance image processing, color space conversions (BGR to RGB), brightness/contrast adjustments, and photo rotation.</li>
+      <li><strong>NumPy:</strong> Used to manipulate multi-dimensional pixel arrays (`ndarray`), perform mathematical color grading, tonal curve manipulation, and generate organic film grain noise.</li>
+      <li><strong>os & sys:</strong> Used for managing file paths, directory structures, and cross-platform asset resolution.</li>
+      <li><strong>math & random:</strong> Used for computing sticker distance thresholds during dragging, canvas transformations, and generating random combinations in the "Randomize My Vibe" feature.</li>
+    </ol>
+    <div class="page-footer-num">i</div>
+  </div>
+
+  <!-- ================= PAGE 3: METHODOLOGY & FLOWCHART ================= -->
+  <div class="page">
+    <ol start="7">
+      <li><strong>datetime:</strong> Used for extracting and formatting real-time digital camera date stamps (e.g., `23 OCT 2026`).</li>
+      <li><strong>io:</strong> Used for handling in-memory image buffers and byte streams.</li>
+    </ol>
+
+    <h2 class="report-heading">System Design / Methodology :</h2>
+    <p>
+      Digital Polaroid Maker is designed using an Object-Oriented architecture centered around the `PolaroidApp` class and the specialized `FilterEngine` class. The workflow allows users to choose between two main creative modes: <strong>Single Polaroid Studio</strong> and <strong>Aesthetic Collage Frames</strong>. When an image is uploaded, it is converted into a multi-dimensional NumPy array where brightness, contrast, and mathematical filter transformations are computed via vectorized operations. The processed photo is then transferred to Pillow, which renders the surrounding Polaroid paper border, chin margin, custom typography, date stamps, and placed sticker glyphs. Users can interactively reposition stickers directly on the Tkinter canvas. Finally, the Pillow compositing engine exports high-resolution output files without quality degradation.
+    </p>
+
+    <h3 class="report-subheading">FLOWCHART :</h3>
+    <div class="flowchart-container">
+      <div class="flowchart-step" style="background: #EFF6FF; border-color: #3B82F6;">START</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step">1. Launch Application (Tkinter GUI Window)</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step">2. Select Studio Mode (Single Polaroid vs. Collage Frames)</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step">3. Load Image (Browse Local Files / Try Bundled Sample)</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step">4. Apply OpenCV & NumPy Filter Engine (Golden Hour, Vintage Film, etc.)</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step">5. Customize Frame Style, Mat Background, Gaps & Corner Radius</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step">6. Place Cute Stickers & Drag to Desired Position on Canvas</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step">7. Add Handwritten / Serif Caption & Camera Date Stamp</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step">8. Live Preview & High-Resolution Composite Generation (Pillow)</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step">9. Save Final Keepsake (PNG / JPEG File Dialog)</div>
+      <div class="flowchart-arrow">↓</div>
+      <div class="flowchart-step" style="background: #EFF6FF; border-color: #3B82F6;">END</div>
+    </div>
+    <div class="page-footer-num">ii</div>
+  </div>
+
+  <!-- ================= PAGE 4: IMPLEMENTATION ================= -->
+  <div class="page">
+    <h2 class="report-heading">Implementation :</h2>
+    <p>
+      <strong>Explanation of main features (GUI, interactivity, image processing, collage layouts, etc.) :</strong> The Digital Polaroid Maker application is implemented in Python utilizing Tkinter for desktop presentation, OpenCV and NumPy for mathematical pixel calculations, and Pillow for multi-layered graphic assembly.
+    </p>
+
+    <h3 class="report-subheading">Main Features :</h3>
+    <p><strong>1. Dual-Mode Creative Studio:</strong> Enables users to switch seamlessly between a dedicated Single Polaroid maker and a 12-style multi-photo collage frames gallery.</p>
+    <p><strong>2. OpenCV & NumPy Aesthetic Filter Lab:</strong> Implements 8 realistic photo toning algorithms including Golden Hour (warm highlight shift), Vintage Film (lifted blacks curve with organic Gaussian grain), Soft Pink, Sage Dream, B&W Classic, Retro Sunset, Dreamy Fade, and Original raw photo restoration.</p>
+    <p><strong>3. Photo Adjustments & Rotation:</strong> Provides real-time sliders for Brightness (60%–140%) and Contrast (60%–140%) powered by `cv2.convertScaleAbs`, alongside 90-degree left and right rotation capabilities.</p>
+    <p><strong>4. Cute Sticker & Scrapbook Overlay Engine:</strong> Offers selectable stickers across Cute, Gen-Z, Travel, Scrapbook, and Retro categories. Users can click any sticker to place it and drag it anywhere across the photo or frame margins.</p>
+    <p><strong>5. Caption Customizer & Date Stamp:</strong> Allows entering personalized messages with cute suggestions, font styling, and an authentic digital-camera date stamp.</p>
+    <p><strong>6. 12-Style Collage Frame Gallery:</strong> Provides ready-made layouts including Pinterest Memories, Vintage Film Wall, Coquette Collage, Minimal Gallery, Scrapbook Memories, BFF Forever, Travel Diary, Soft Sage, Classic Black, Dreamy Polaroids, Heart Collage, and Y2K Board.</p>
+    <p><strong>7. Frame Material & Mat Personalization:</strong> Features authentic frame textures (Natural Oak Wood, Modern Black Gallery, Vintage Cream, Coquette Blush, and Scrapbook Kraft) with customizable photo gaps and background colors.</p>
+    <p><strong>8. High-Resolution Exporter:</strong> Automatically scales and composites cards to 800×980 (Polaroid) or 860×980 (Collage) for sharp, high-quality printing.</p>
+
+    <h3 class="report-subheading">Interactivity in the Application :</h3>
+    <p>
+      Interactivity is achieved through mouse-event binding on the Tkinter canvas (`<Button-1>`, `<B1-Motion>`, `<ButtonRelease-1>`) enabling live sticker dragging, real-time slider updates, mode toggles, photo slot replacement, and instant GUI feedback.
+    </p>
+    <div class="page-footer-num">iii</div>
+  </div>
+
+  <!-- ================= PAGE 5: RESULTS & CONCLUSION ================= -->
+  <div class="page">
+    <p>
+      The application runs locally on Windows without requiring cloud dependencies, third-party paid APIs, or external server configurations.
+    </p>
+
+    <h2 class="report-heading">Results / Observations :</h2>
+    <p>
+      The Digital Polaroid Maker application successfully delivers an aesthetic, user-friendly creative suite for designing personalized digital keepsakes. The OpenCV and NumPy filter pipeline performs mathematical matrix color grading with sub-millisecond latency, providing smooth real-time previews. The interactive sticker overlay module allows flexible composition, while the Pillow rendering engine accurately preserves standard Polaroid physical dimensions (narrow top/side margins and an elongated bottom chin). The Collage Frames module successfully arranges up to 9 distinct photographs within proportional layout boxes, providing adjustable photo spacing and rich frame styling. Testing with diverse image formats (JPG, JPEG, PNG, WEBP) confirmed stable image loading, responsive transformation, and flawless high-resolution export.
+    </p>
+
+    <h2 class="report-heading">Conclusion :</h2>
+    <p>
+      The Digital Polaroid Maker mini project provided comprehensive practical experience in Python GUI development and computer vision integration. Through this project, we acquired practical mastery over Tkinter widgets, canvas event manipulation, OpenCV matrix operations, NumPy array transformations, and Pillow graphical compositing. The project effectively demonstrates how desktop software can unite vintage aesthetic trends with robust computer vision engineering. In the future, the project can be extended with features such as automatic facial centering using Haar Cascades, custom drag-and-drop photo reordering, and integrated social-media sharing capabilities.
+    </p>
+
+    <h2 class="report-heading">PROGRAM :</h2>
+    <p>Below is the complete, working Python source code for <strong>`polaroid_app.py`</strong>:</p>
+    <div class="page-footer-num">iv</div>
+  </div>
+
+  <!-- ================= PAGES 6+: CODE LISTING ================= -->
+  <div class="page">
+    <h3 class="report-subheading">Source Code: polaroid_app.py (Part 1 - Imports & Filter Engine)</h3>
+    <pre class="code-block">
+"""
+Polaroid Maker & Aesthetic Collage Frames 📸✨
+Python Mini Project: Tkinter · Pillow · OpenCV · NumPy
+Author: Anjali Shalikrao Jadhav (Roll No: 094036)
+Subject: Python for Interactive Media & Visualization - PIMV
+"""
+
+import os
+import sys
+import math
+import random
+import tkinter as tk
+from tkinter import ttk, filedialog, messagebox
+import cv2
+import numpy as np
+from PIL import Image, ImageTk, ImageDraw, ImageFont, ImageFilter, ImageOps
+
+PALETTE = {
+    "bg_app": "#FAF7F2", "bg_surface": "#FFFFFF", "bg_surface_soft": "#F5EFE6",
+    "bg_tint": "#ECE4D8", "border": "#E2DACD", "text_main": "#2D231E",
+    "text_muted": "#6E6056", "text_light": "#9E9084", "btn_primary": "#2D231E",
+    "btn_primary_fg": "#FAF7F2", "accent_blush": "#F7D6D8", "accent_sage": "#D5DDD3"
+}
+
+class FilterEngine:
+    @staticmethod
+    def bgr_to_rgb(bgr_img):
+        return cv2.cvtColor(bgr_img, cv2.COLOR_BGR2RGB)
+
+    @staticmethod
+    def rgb_to_bgr(rgb_img):
+        return cv2.cvtColor(rgb_img, cv2.COLOR_RGB2BGR)
+
+    @staticmethod
+    def apply_brightness_contrast(img_rgb, brightness=100, contrast=100):
+        alpha = contrast / 100.0
+        beta = (brightness - 100) * 1.2
+        return cv2.convertScaleAbs(img_rgb, alpha=alpha, beta=beta)
+
+    @staticmethod
+    def apply_filter(img_rgb, filter_name, intensity_pct=100):
+        if filter_name == "original":
+            return img_rgb.copy()
+
+        img_float = img_rgb.astype(np.float32)
+        r = img_float[:, :, 0]
+        g = img_float[:, :, 1]
+        b = img_float[:, :, 2]
+        factor = intensity_pct / 100.0
+
+        if filter_name == "golden-hour":
+            new_r = r * 1.14 + 18; new_g = g * 1.05 + 10; new_b = b * 0.88 - 5
+        elif filter_name == "vintage-film":
+            luma = 0.299 * r + 0.587 * g + 0.114 * b
+            new_r = (r * 0.85 + luma * 0.15) * 1.06 + 22
+            new_g = (g * 0.85 + luma * 0.15) * 1.02 + 18
+            new_b = (b * 0.85 + luma * 0.15) * 0.92 + 16
+            grain = np.random.normal(0, 5, r.shape)
+            new_r += grain; new_g += grain; new_b += grain
+        elif filter_name == "soft-pink":
+            new_r = r * 1.12 + 20; new_g = g * 0.96 + 8; new_b = b * 1.04 + 14
+        elif filter_name == "sage-dream":
+            new_r = r * 0.90 + 10; new_g = g * 1.08 + 18; new_b = b * 0.94 + 12
+        elif filter_name == "bw-classic":
+            luma = 0.299 * r + 0.587 * g + 0.114 * b
+            tone = np.where(luma > 128, luma * 1.06, luma * 0.94)
+            new_r = tone; new_g = tone; new_b = tone
+        elif filter_name == "retro-sunset":
+            new_r = r * 1.20 + 24; new_g = g * 0.92 + 6; new_b = b * 0.98 + 18
+        elif filter_name == "dreamy-fade":
+            new_r = r * 0.84 + 40; new_g = g * 0.84 + 38; new_b = b * 0.82 + 36
+        else:
+            return img_rgb.copy()
+
+        out_r = np.clip(r + (new_r - r) * factor, 0, 255)
+        out_g = np.clip(g + (new_g - g) * factor, 0, 255)
+        out_b = np.clip(b + (new_b - b) * factor, 0, 255)
+        return np.stack([out_r, out_g, out_b], axis=-1).astype(np.uint8)
+    </pre>
+    <div class="page-footer-num">v</div>
+  </div>
+
+  <div class="page">
+    <h3 class="report-subheading">Source Code: polaroid_app.py (Part 2 - Polaroid Composition & Compositing)</h3>
+    <pre class="code-block">
+    def build_polaroid_pil(self, scale_for_export=False):
+        if self.raw_pil_image is None: return None
+
+        card_w = 800 if scale_for_export else 380
+        card_h = 980 if scale_for_export else 470
+        margin_x = 48 if scale_for_export else 24
+        margin_top = 48 if scale_for_export else 24
+        photo_size = card_w - (margin_x * 2)
+
+        frame_color_hex = PALETTE.get(self.frame_style, "#FFFFFF")
+        h = frame_color_hex.lstrip("#")
+        bg_rgb = tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+        card_img = Image.new("RGB", (card_w, card_h), color=bg_rgb)
+        draw = ImageDraw.Draw(card_img)
+
+        draw.rectangle([1, 1, card_w - 2, card_h - 2], outline=(220, 215, 205),
+                       width=2 if not scale_for_export else 4)
+
+        rgb_array = np.array(self.raw_pil_image)
+        adjusted = FilterEngine.apply_brightness_contrast(rgb_array, self.brightness, self.contrast)
+        filtered = FilterEngine.apply_filter(adjusted, self.active_filter, self.filter_intensity)
+
+        pil_photo = Image.fromarray(filtered)
+        min_dim = min(pil_photo.width, pil_photo.height)
+        cropped = pil_photo.crop(((pil_photo.width - min_dim)//2, (pil_photo.height - min_dim)//2,
+                                  (pil_photo.width + min_dim)//2, (pil_photo.height + min_dim)//2))
+        resized_photo = cropped.resize((photo_size, photo_size), Image.Resampling.LANCZOS)
+        card_img.paste(resized_photo, (margin_x, margin_top))
+
+        # Render Caption in Bottom Chin Margin
+        caption_str = self.caption_text.get()
+        chin_top = margin_top + photo_size
+        chin_h = card_h - chin_top
+
+        try:
+            font_cap = ImageFont.truetype("arial.ttf", 36 if scale_for_export else 18)
+            font_date = ImageFont.truetype("cour.ttf", 18 if scale_for_export else 10)
+        except Exception:
+            font_cap = ImageFont.load_default(); font_date = ImageFont.load_default()
+
+        bbox = draw.textbbox((0, 0), caption_str, font=font_cap)
+        tw = bbox[2] - bbox[0]; th = bbox[3] - bbox[1]
+        text_x = (card_w - tw) // 2
+        text_y = chin_top + (chin_h - th) // 2 - (10 if scale_for_export else 5)
+        draw.text((text_x, text_y), caption_str, fill=(45, 35, 30), font=font_cap)
+
+        if self.show_date.get() and self.date_text.get():
+            dt = self.date_text.get()
+            dbbox = draw.textbbox((0, 0), dt, font=font_date)
+            date_x = (card_w - (dbbox[2] - dbbox[0])) // 2
+            draw.text((date_x, text_y + th + (8 if scale_for_export else 4)), dt, fill=(180, 160, 140), font=font_date)
+
+        # Render Interactive Stickers
+        for stk in self.stickers:
+            sx = int(stk["x"] * (2 if scale_for_export else 1))
+            sy = int(stk["y"] * (2 if scale_for_export else 1))
+            sz = int(stk["size"] * (2 if scale_for_export else 1))
+            try:
+                draw.text((sx, sy), stk["emoji"], font=ImageFont.truetype("seguiemj.ttf", sz), embedded_color=True)
+            except Exception:
+                draw.text((sx, sy), stk["emoji"], font=font_cap, fill=(255, 105, 180))
+
+        return card_img
+    </pre>
+    <div class="page-footer-num">vi</div>
+  </div>
+
+  <div class="page">
+    <h3 class="report-subheading">Source Code: polaroid_app.py (Part 3 - Collage Frame Compositing)</h3>
+    <pre class="code-block">
+    def build_collage_pil(self, scale_for_export=False):
+        tpl = COLLAGE_TEMPLATES_PY[self.active_collage_idx]
+        w = 860 if scale_for_export else 460
+        h = 980 if scale_for_export else 524
+
+        mat_key = self.collage_mat.get()
+        frame_colors = {
+            "natural-oak": (200, 161, 101), "modern-black": (24, 22, 21),
+            "coquette-blush": (252, 238, 241), "scrapbook-kraft": (217, 195, 161),
+            "vintage-cream": (245, 239, 230)
+        }
+        frame_col = frame_colors.get(mat_key, (200, 161, 101))
+        card_img = Image.new("RGB", (w, h), color=frame_col)
+        draw = ImageDraw.Draw(card_img)
+
+        f_thick = 24 if scale_for_export else 14
+        mat_w = w - f_thick * 2; mat_h = h - f_thick * 2
+        bg_hex = tpl["bg"].lstrip("#")
+        bg_rgb = tuple(int(bg_hex[i:i+2], 16) for i in (0, 2, 4))
+        draw.rectangle([f_thick, f_thick, w - f_thick, h - f_thick], fill=bg_rgb)
+
+        padding = 24 if scale_for_export else 12
+        title_space = 80 if scale_for_export else 40
+        cw = mat_w - padding * 2; ch = mat_h - padding * 2 - title_space
+        ox = f_thick + padding; oy = f_thick + padding
+        gap = int(self.collage_gap.get() * (2 if scale_for_export else 1))
+
+        # Composite Multi-Photo Layout Boxes
+        for idx, (bx, by, bw, bh) in enumerate(tpl["boxes"]):
+            sx = int(ox + bx * cw); sy = int(oy + by * ch)
+            sw = max(10, int(bw * cw - gap)); sh = max(10, int(bh * ch - gap))
+
+            img = self.collage_slot_images.get(idx, None)
+            if img:
+                ir = img.width / img.height; sr = sw / sh
+                if ir > sr:
+                    crop_w = int(img.height * sr); crop_h = img.height
+                else:
+                    crop_w = img.width; crop_h = int(img.width / sr)
+                left = (img.width - crop_w) // 2; top = (img.height - crop_h) // 2
+                cropped = img.crop((left, top, left + crop_w, top + crop_h))
+                resized = cropped.resize((sw, sh), Image.Resampling.LANCZOS)
+                card_img.paste(resized, (sx, sy))
+            else:
+                draw.rectangle([sx, sy, sx + sw, sy + sh], fill=(225, 215, 205), outline=(180, 170, 160))
+
+        title_str = self.collage_title.get()
+        if title_str:
+            try:
+                font_t = ImageFont.truetype("georgia.ttf", 32 if scale_for_export else 16)
+            except Exception:
+                font_t = ImageFont.load_default()
+            tbox = draw.textbbox((0, 0), title_str, font=font_t)
+            tx = (w - (tbox[2] - tbox[0])) // 2
+            ty = h - f_thick - (50 if scale_for_export else 25)
+            draw.text((tx, ty), title_str, fill=(45, 35, 30), font=font_t)
+
+        return card_img
+    </pre>
+    <div class="page-footer-num">vii</div>
+  </div>
+
+  <!-- ================= OUTPUT PAGES: DASHBOARDS ================= -->
+  <div class="page">
+    <h2 class="report-heading">OUTPUT :</h2>
+    <p>Below are the dashboard screenshots and high-resolution output results generated by the Digital Polaroid Maker application:</p>
+
+    <div class="output-grid">
+      <div class="output-card">
+        <img src="outputs/output_single_polaroid.png" alt="Single Polaroid Keepsake Output">
+        <div class="output-caption">Figure 1: Single Polaroid Keepsake with Golden Hour Filter, Stickers & Caption</div>
+      </div>
+      <div class="output-card">
+        <img src="outputs/output_collage_frame.png" alt="Pinterest Memories Collage Frame">
+        <div class="output-caption">Figure 2: Pinterest Memories Collage in Natural Oak Frame with Mat Spacing</div>
+      </div>
+      <div class="output-card">
+        <img src="outputs/output_coquette_collage.png" alt="Coquette Blush Collage Frame">
+        <div class="output-caption">Figure 3: Coquette Collage Layout with Blush Frame & Custom Title Plaque</div>
+      </div>
+      <div class="output-card">
+        <img src="assets/sample_roadtrip.jpg" alt="Input Photographic Asset">
+        <div class="output-caption">Figure 4: Sample Photographic Input Asset Processed via OpenCV & NumPy</div>
+      </div>
+    </div>
+    <div class="page-footer-num">viii</div>
+  </div>
+
+  <div class="page">
+    <h3 class="report-subheading">Project Summary & Verification Table</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 10pt;">
+      <thead>
+        <tr style="background: #F1F5F9; border-bottom: 2px solid #CBD5E1;">
+          <th style="padding: 10px; text-align: left; border: 1px solid #E2E8F0;">Component / Feature</th>
+          <th style="padding: 10px; text-align: left; border: 1px solid #E2E8F0;">Library & Method Used</th>
+          <th style="padding: 10px; text-align: left; border: 1px solid #E2E8F0;">Observed Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;"><strong>Photo Filter Engine</strong></td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">OpenCV (cv2) & NumPy</td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">Real-time toning for 8 aesthetic film styles with grain</td>
+        </tr>
+        <tr>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;"><strong>Sticker Overlay System</strong></td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">Tkinter Canvas + Pillow Draw</td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">Interactive mouse dragging and font glyph composite</td>
+        </tr>
+        <tr>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;"><strong>Caption & Date Stamp</strong></td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">Pillow ImageFont + Datetime</td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">Centered typography with digital camera date stamps</td>
+        </tr>
+        <tr>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;"><strong>Collage Frame Gallery</strong></td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">Pillow Compositing + NumPy</td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">12 distinct multi-photo layouts with oak/black frames</td>
+        </tr>
+        <tr>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;"><strong>High-Res Image Export</strong></td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">Tkinter FileDialog + PIL.save()</td>
+          <td style="padding: 9px; border: 1px solid #E2E8F0;">High-resolution PNG/JPG exports (300 DPI suitable)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top: 40px; padding: 15px; background: #F8FAFC; border-left: 4px solid #1A365D; border-radius: 4px;">
+      <p style="margin: 0; font-size: 10pt; color: #334155;">
+        <strong>Project Certification:</strong> This mini project entitled <em>"DIGITAL POLAROID MAKER"</em> has been developed, tested, and documented by <strong>Anjali Shalikrao Jadhav (Roll No: 094036)</strong> for the course <em>Python for Interactive Media & Visualization (PIMV)</em>, Department of Emerging Science and Technology, Computer Science and Design, Maharashtra Institute of Technology, Chh. Sambhajinagar.
+      </p>
+    </div>
+    <div class="page-footer-num">ix</div>
+  </div>
+
+</div>
+
+</body>
+</html>

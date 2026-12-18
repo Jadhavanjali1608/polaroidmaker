@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Polaroid Maker & Aesthetic Collage Frames 📸✨</title>
+  <meta name="description" content="Turn your favorite moments into aesthetic vintage Polaroids and personalized photo collage frames with Gen-Z filters, cute stickers, scrapbook mats, and handwritten captions.">
+  <!-- Favicon (Data URI avoids 404 errors) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📸</text></svg>">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-vintage-cream">
+  <!-- Application Container -->
+  <div id="app" class="app-root">
+
+    <!-- Top Navigation Bar -->
+    <header class="top-nav" id="top-nav">
+      <div class="nav-brand">
+        <div class="brand-badge">📸</div>
+        <div class="brand-text">
+          <h1 class="brand-title">Polaroid Studio</h1>
+          <span class="brand-subtitle">Create your vibe ✨</span>
+        </div>
+      </div>
+
+      <!-- Studio Mode Switcher: Single Polaroid vs Collage Frames -->
+      <div class="studio-mode-switcher">
+        <button class="mode-tab active" id="btn-mode-single">
+          <span>📸 Single Polaroid</span>
+        </button>
+        <button class="mode-tab" id="btn-mode-collage">
+          <span>🎞️ Collage Frames 🌷</span>
+        </button>
+      </div>
+
+      <!-- Single Polaroid Journey Indicator (Visible in Polaroid Mode) -->
+      <nav class="nav-journey" id="polaroid-nav-journey" aria-label="Creation stages">
+        <button class="journey-step active" id="step-btn-welcome" data-target="screen-welcome">
+          <span class="step-num">01</span>
+          <span class="step-label">Upload</span>
+        </button>
+        <span class="journey-divider">→</span>
+        <button class="journey-step" id="step-btn-editor" data-target="screen-editor">
+          <span class="step-num">02</span>
+          <span class="step-label">Customize</span>
+        </button>
+        <span class="journey-divider">→</span>
+        <button class="journey-step" id="step-btn-preview" data-target="screen-preview">
+          <span class="step-num">03</span>
+          <span class="step-label">Save</span>
+        </button>
+      </nav>
+
+      <!-- Collage Journey Indicator (Visible in Collage Mode) -->
+      <nav class="nav-journey" id="collage-nav-journey" style="display: none;" aria-label="Collage stages">
+        <button class="journey-step active" id="cstep-btn-gallery">
+          <span class="step-num">01</span>
+          <span class="step-label">Gallery</span>
+        </button>
+        <span class="journey-divider">→</span>
+        <button class="journey-step" id="cstep-btn-editor">
+          <span class="step-num">02</span>
+          <span class="step-label">Customize</span>
+        </button>
+        <span class="journey-divider">→</span>
+        <button class="journey-step" id="cstep-btn-preview">
+          <span class="step-num">03</span>
+          <span class="step-label">Save</span>
+        </button>
+      </nav>
+
+      <!-- Theme Selector & Quick Actions -->
+      <div class="nav-actions">
+        <div class="theme-selector-dropdown">
+          <button class="theme-btn" id="theme-menu-btn" title="Choose color aesthetic">
+            <span class="theme-dot current-theme-dot"></span>
+            <span id="current-theme-name">Vintage Cream ☕</span>
+            <span class="dropdown-arrow">▾</span>
+          </button>
+          <div class="theme-menu" id="theme-menu">
+            <button class="theme-option active" data-theme="theme-vintage-cream">
+              <span class="theme-dot dot-cream"></span> Vintage Cream ☕
+            </button>
+            <button class="theme-option" data-theme="theme-coquette-pink">
+              <span class="theme-dot dot-pink"></span> Coquette Blush 🎀
+            </button>
+            <button class="theme-option" data-theme="theme-sage-dream">
+              <span class="theme-dot dot-sage"></span> Sage Dream 🌿
+            </button>
+            <button class="theme-option" data-theme="theme-soft-lavender">
+              <span class="theme-dot dot-lavender"></span> Soft Lavender 💜
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary btn-sm" id="nav-try-sample-btn" title="Load sample photo">
+          Try Sample ✨
+        </button>
+        <button class="btn btn-primary btn-sm" id="nav-preview-btn" style="display: none;">
+          Preview Polaroid 💾
+        </button>
+      </div>
+    </header>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="file-input" accept="image/png, image/jpeg, image/jpg, image/webp" class="visually-hidden">
+    <input type="file" id="collage-slot-file-input" accept="image/png, image/jpeg, image/jpg, image/webp" class="visually-hidden">
+
+    <!-- MAIN SCREENS CONTAINER -->
+    <main class="main-content">
+
+      <!-- ================= SCREEN 1: WELCOME SCREEN (POLAROID) ================= -->
+      <section class="screen screen-welcome active" id="screen-welcome">
+        <div class="welcome-container">
+          <!-- Left Column: Hero & Upload -->
+          <div class="welcome-hero">
+            <div class="hero-badge">
+              <span class="sparkle-icon">✨</span> YOUR POCKET-SIZED MEMORY STUDIO
+            </div>
+            <h2 class="hero-title">
+              Your memories, <br>
+              <em class="serif-italic">in a Polaroid.</em>
+            </h2>
+            <p class="hero-subtitle">
+              Turn the photos you love into timeless keepsakes, complete with an authentic vintage frame, nostalgic filters, cute stickers, and a note from the heart.
+            </p>
+
+            <!-- Upload Card -->
+            <div class="upload-dropzone" id="welcome-dropzone">
+              <div class="upload-icon-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <div class="upload-text-group">
+                <h3 class="upload-heading">Drop your photo here</h3>
+                <p class="upload-sub">or browse files · JPG, JPEG, PNG</p>
+              </div>
+              <div class="upload-actions">
+                <button class="btn btn-primary btn-upload" id="btn-choose-photo">
+                  📁 Choose Photo
+                </button>
+                <button class="btn btn-secondary btn-sample" id="btn-try-sample-hero">
+                  Try a Sample ✨
+                </button>
+              </div>
+            </div>
+
+            <!-- New Feature Banner: Aesthetic Collage Frames -->
+            <div class="welcome-collage-banner" id="banner-explore-collages">
+              <div class="banner-collage-content">
+                <div class="banner-pill">NEW FEATURE 🌷</div>
+                <h4 class="banner-heading">Photo Collage Frame Gallery</h4>
+                <p class="banner-text">12 ready-made aesthetic layouts: Coquette, Pinterest, Vintage Film, Heart Collage & more.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-welcome-to-collages">
+                Browse Frames 🎞️
+              </button>
+            </div>
+
+            <!-- Quick Step Process Bar -->
+            <div class="process-steps">
+              <div class="process-step">
+                <span class="pstep-num">01</span>
+                <div class="pstep-info">
+                  <strong>Upload</strong>
+                  <span>Choose a favorite</span>
+                </div>
+              </div>
+              <div class="pstep-line"></div>
+              <div class="process-step">
+                <span class="pstep-num">02</span>
+                <div class="pstep-info">
+                  <strong>Add Your Vibe</strong>
+                  <span>Filters & stickers</span>
+                </div>
+              </div>
+              <div class="pstep-line"></div>
+              <div class="process-step">
+                <span class="pstep-num">03</span>
+                <div class="pstep-info">
+                  <strong>Save & Share</strong>
+                  <span>Keep it forever</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtle College Project Attribution -->
+            <div class="welcome-meta-footer">
+              <span class="meta-label">PYTHON MINI PROJECT</span>
+              <span class="meta-tags">TKINTER · PILLOW · OPENCV · NUMPY</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Showcase Gallery -->
+          <div class="welcome-visual">
+            <div class="visual-canvas-backdrop">
+              <div class="circle-backdrop circle-sage"></div>
+              <div class="circle-backdrop circle-blush"></div>
+
+              <!-- Rubber stamp sticker -->
+              <div class="stamp-badge">
+                <svg viewBox="0 0 100 100" class="stamp-svg">
+                  <path id="curve" d="M 20 50 A 30 30 0 1 1 80 50 A 30 30 0 1 1 20 50" fill="transparent" />
+                  <text class="stamp-text">
+                    <textPath href="#curve">MADE WITH CARE • EST. 2026 •</textPath>
+                  </text>
+                </svg>
+                <span class="stamp-center">📸</span>
+              </div>
+
+              <!-- Main Hero Polaroid Card -->
+              <div class="hero-polaroid-wrapper" id="hero-polaroid">
+                <div class="washi-tape tape-top"></div>
+                <div class="polaroid-frame frame-classic">
+                  <div class="polaroid-inner-photo">
+                    <img src="assets/sample_roadtrip.jpg" alt="Aesthetic roadtrip Polaroid sample" class="hero-sample-img">
+                  </div>
+                  <div class="polaroid-bottom-chin">
+                    <p class="polaroid-caption-text handwritten">the long way home — '24</p>
+                    <span class="polaroid-date-stamp">23 OCT 2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cute Scrapbook Sticky Note -->
+              <div class="scrapbook-sticky-note">
+                <span class="sticky-pin">📍</span>
+                <p class="sticky-title">Simple moments.</p>
+                <p class="sticky-sub"><em>Made to last.</em></p>
+                <div class="sticky-emoji">🫶 ✨</div>
+              </div>
+
+              <!-- Mini Styles Gallery Chips -->
+              <div class="example-styles-chips">
+                <span class="style-chip">☀️ Golden Hour</span>
+                <span class="style-chip">🎀 Coquette</span>
+                <span class="style-chip">🎞️ Collage Frames</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 2: POLAROID EDITOR WORKSPACE ================= -->
+      <section class="screen screen-editor" id="screen-editor">
+        <div class="editor-layout">
+
+          <!-- LEFT COLUMN: TABS FOR FILTERS, STICKERS, CAPTIONS, PRESETS -->
+          <aside class="editor-left-panel">
+            <div class="panel-tab-nav">
+              <button class="panel-tab active" data-tab="tab-presets" id="tab-btn-presets">
+                <span>🪄 Presets</span>
+              </button>
+              <button class="panel-tab" data-tab="tab-filters" id="tab-btn-filters">
+                <span>🎨 Filters</span>
+              </button>
+              <button class="panel-tab" data-tab="tab-stickers" id="tab-btn-stickers">
+                <span>🧸 Stickers</span>
+              </button>
+              <button class="panel-tab" data-tab="tab-caption" id="tab-btn-caption">
+                <span>✍️ Caption</span>
+              </button>
+            </div>
+
+            <div class="panel-tab-content-wrapper">
+
+              <!-- TAB 1: PRESETS -->
+              <div class="tab-pane active" id="tab-presets">
+                <div class="tab-header">
+                  <h3 class="tab-title">Aesthetic Presets 💅</h3>
+                  <p class="tab-desc">Instant 1-click vibes combining filters, borders, and captions</p>
+                </div>
+
+                <div class="presets-grid">
+                  <button class="preset-card active" data-preset="vintage-girl">
+                    <div class="preset-icon">🌾</div>
+                    <div class="preset-info">
+                      <h4>Vintage Girl</h4>
+                      <p>Warm film grain + cream frame</p>
+                    </div>
+                  </button>
+                  <button class="preset-card" data-preset="coquette">
+                    <div class="preset-icon">🎀</div>
+                    <div class="preset-info">
+                      <h4>Coquette</h4>
+                      <p>Soft pink tone + blush border</p>
+                    </div>
+                  </button>
+                  <button class="preset-card" data-preset="film-diary">
+                    <div class="preset-icon">🎞️</div>
+                    <div class="preset-info">
+                      <h4>Film Diary</h4>
+                      <p>Faded nostalgia + scrapbook tape</p>
+                    </div>
+                  </button>
+                  <button class="preset-card" data-preset="sunset-lover">
+                    <div class="preset-icon">🌅</div>
+                    <div class="preset-info">
+                      <h4>Sunset Lover</h4>
+                      <p>Golden warmth + vintage vibes</p>
+                    </div>
+                  </button>
+                  <button class="preset-card" data-preset="soft-life">
+                    <div class="preset-icon">☁️</div>
+                    <div class="preset-info">
+                      <h4>Soft Life</h4>
+                      <p>Dreamy fade + modern serif</p>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="quick-vibe-box">
+                  <button class="btn btn-secondary btn-block" id="btn-randomize-vibe">
+                    🎲 Randomize My Vibe
+                  </button>
+                </div>
+              </div>
+
+              <!-- TAB 2: FILTERS GALLERY -->
+              <div class="tab-pane" id="tab-filters">
+                <div class="tab-header flex-between">
+                  <div>
+                    <h3 class="tab-title">Photo Filters 🎨</h3>
+                    <p class="tab-desc">Subtle vintage & Gen-Z photo toning</p>
+                  </div>
+                  <button class="btn-text-action" id="btn-reset-filter" title="Reset to original">
+                    ↺ Reset
+                  </button>
+                </div>
+
+                <div class="filters-gallery-grid" id="filters-gallery">
+                  <div class="filter-item active" data-filter="original">
+                    <div class="filter-thumb-box">
+                      <canvas class="filter-canvas-thumb" width="70" height="70"></canvas>
+                      <button class="fav-filter-btn" title="Save to favorites">🤍</button>
+                    </div>
+                    <span class="filter-name">📷 Original</span>
+                  </div>
+
+                  <div class="filter-item" data-filter="golden-hour">
+                    <div class="filter-thumb-box">
+                      <canvas class="filter-canvas-thumb" width="70" height="70"></canvas>
+                      <button class="fav-filter-btn" title="Save to favorites">🤍</button>
+                    </div>
+                    <span class="filter-name">☀️ Golden Hour</span>
+                  </div>
+
+                  <div class="filter-item" data-filter="vintage-film">
+                    <div class="filter-thumb-box">
+                      <canvas class="filter-canvas-thumb" width="70" height="70"></canvas>
+                      <button class="fav-filter-btn" title="Save to favorites">🤍</button>
+                    </div>
+                    <span class="filter-name">🎞️ Vintage Film</span>
+                  </div>
+
+                  <div class="filter-item" data-filter="soft-pink">
+                    <div class="filter-thumb-box">
+                      <canvas class="filter-canvas-thumb" width="70" height="70"></canvas>
+                      <button class="fav-filter-btn" title="Save to favorites">🤍</button>
+                    </div>
+                    <span class="filter-name">🌸 Soft Pink</span>
+                  </div>
+
+                  <div class="filter-item" data-filter="sage-dream">
+                    <div class="filter-thumb-box">
+                      <canvas class="filter-canvas-thumb" width="70" height="70"></canvas>
+                      <button class="fav-filter-btn" title="Save to favorites">🤍</button>
+                    </div>
+                    <span class="filter-name">🌿 Sage Dream</span>
+                  </div>
+
+                  <div class="filter-item" data-filter="bw-classic">
+                    <div class="filter-thumb-box">
+                      <canvas class="filter-canvas-thumb" width="70" height="70"></canvas>
+                      <button class="fav-filter-btn" title="Save to favorites">🤍</button>
+                    </div>
+                    <span class="filter-name">🖤 B&W Classic</span>
+                  </div>
+
+                  <div class="filter-item" data-filter="retro-sunset">
+                    <div class="filter-thumb-box">
+                      <canvas class="filter-canvas-thumb" width="70" height="70"></canvas>
+                      <button class="fav-filter-btn" title="Save to favorites">🤍</button>
+                    </div>
+                    <span class="filter-name">🌅 Retro Sunset</span>
+                  </div>
+
+                  <div class="filter-item" data-filter="dreamy-fade">
+                    <div class="filter-thumb-box">
+                      <canvas class="filter-canvas-thumb" width="70" height="70"></canvas>
+                      <button class="fav-filter-btn" title="Save to favorites">🤍</button>
+                    </div>
+                    <span class="filter-name">☁️ Dreamy Fade</span>
+                  </div>
+                </div>
+
+                <!-- Filter Intensity Slider -->
+                <div class="filter-intensity-box">
+                  <div class="flex-between">
+                    <label for="filter-intensity" class="input-label">Filter Intensity</label>
+                    <span class="range-val" id="filter-intensity-val">100%</span>
+                  </div>
+                  <input type="range" id="filter-intensity" min="0" max="100" value="100" class="aesthetic-slider">
+                </div>
+              </div>
+
+              <!-- TAB 3: STICKERS & SCRAPBOOK -->
+              <div class="tab-pane" id="tab-stickers">
+                <div class="tab-header flex-between">
+                  <div>
+                    <h3 class="tab-title">Cute Stickers 🧸💗</h3>
+                    <p class="tab-desc">Click to place anywhere on Polaroid</p>
+                  </div>
+                  <button class="btn-text-action" id="btn-clear-stickers" title="Remove all stickers">
+                    🗑️ Clear
+                  </button>
+                </div>
+
+                <!-- Sticker Category Pills -->
+                <div class="sticker-categories">
+                  <button class="scat-pill active" data-scat="cute">🎀 Cute</button>
+                  <button class="scat-pill" data-scat="genz">💅 Gen-Z</button>
+                  <button class="scat-pill" data-scat="travel">✈️ Travel</button>
+                  <button class="scat-pill" data-scat="scrapbook">✂️ Scrapbook</button>
+                  <button class="scat-pill" data-scat="retro">📼 Retro</button>
+                </div>
+
+                <!-- Sticker Items Grid -->
+                <div class="stickers-grid" id="stickers-grid"></div>
+
+                <!-- Active Sticker Controls -->
+                <div class="active-sticker-controls" id="active-sticker-controls">
+                  <div class="flex-between">
+                    <span class="control-label">Selected Sticker</span>
+                    <button class="btn-text-danger" id="btn-delete-selected-sticker">Remove ✕</button>
+                  </div>
+                  <div class="flex-between mt-2">
+                    <label class="input-label" for="sticker-size-slider">Size</label>
+                    <input type="range" id="sticker-size-slider" min="20" max="100" value="44" class="aesthetic-slider">
+                  </div>
+                  <div class="flex-between mt-2">
+                    <label class="input-label" for="sticker-rot-slider">Angle</label>
+                    <input type="range" id="sticker-rot-slider" min="-45" max="45" value="0" class="aesthetic-slider">
+                  </div>
+                </div>
+
+                <div class="sticker-hint">
+                  💡 Tip: You can drag stickers onto both the photo and the white Polaroid frame!
+                </div>
+              </div>
+
+              <!-- TAB 4: CAPTION & DATE -->
+              <div class="tab-pane" id="tab-caption">
+                <div class="tab-header">
+                  <h3 class="tab-title">Caption & Date ✍️</h3>
+                  <p class="tab-desc">Add a personal keepsake message</p>
+                </div>
+
+                <!-- Caption Input -->
+                <div class="form-group">
+                  <div class="flex-between">
+                    <label for="caption-input" class="input-label">Caption Text</label>
+                    <span class="char-count" id="caption-char-count">23 / 42</span>
+                  </div>
+                  <div class="caption-input-box">
+                    <input type="text" id="caption-input" maxlength="42" value="the long way home — '24" placeholder="Write something sweet...">
+                    <button class="caption-suggest-btn" id="btn-random-caption" title="Suggest cute caption">✨</button>
+                  </div>
+                </div>
+
+                <!-- Cute Suggestions Pills -->
+                <div class="caption-suggestions-container">
+                  <span class="sub-label">Cute Suggestions:</span>
+                  <div class="suggestion-chips">
+                    <button class="chip-caption">little moments 💗</button>
+                    <button class="chip-caption">main character energy ✨</button>
+                    <button class="chip-caption">core memory 🫶</button>
+                    <button class="chip-caption">just us 🎞️</button>
+                    <button class="chip-caption">golden days ☀️</button>
+                    <button class="chip-caption">wish you were here 💌</button>
+                  </div>
+                </div>
+
+                <!-- Font Style Picker -->
+                <div class="form-group">
+                  <label class="input-label">Font Style</label>
+                  <div class="font-selector-pills">
+                    <button class="font-pill active" data-font="font-handwritten">
+                      <span class="font-sample-hand">Handwritten</span>
+                    </button>
+                    <button class="font-pill" data-font="font-serif">
+                      <span class="font-sample-serif">Classic Serif</span>
+                    </button>
+                    <button class="font-pill" data-font="font-sans">
+                      <span class="font-sample-sans">Modern Sans</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Caption Color Swatches -->
+                <div class="form-group">
+                  <label class="input-label">Ink Color</label>
+                  <div class="color-swatches">
+                    <button class="swatch-btn active" data-color="#2D231E" style="background: #2D231E;" title="Espresso Brown"></button>
+                    <button class="swatch-btn" data-color="#111111" style="background: #111111;" title="Classic Black"></button>
+                    <button class="swatch-btn" data-color="#8E5B6A" style="background: #8E5B6A;" title="Vintage Rose"></button>
+                    <button class="swatch-btn" data-color="#556B59" style="background: #556B59;" title="Sage Green"></button>
+                    <button class="swatch-btn" data-color="#4A5568" style="background: #4A5568;" title="Slate Blue"></button>
+                  </div>
+                </div>
+
+                <!-- Alignment Controls -->
+                <div class="form-group">
+                  <label class="input-label">Alignment</label>
+                  <div class="align-btn-group">
+                    <button class="align-btn" data-align="left" title="Align Left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+                    </button>
+                    <button class="align-btn active" data-align="center" title="Align Center">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg>
+                    </button>
+                    <button class="align-btn" data-align="right" title="Align Right">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Date Stamp Toggle -->
+                <div class="form-group date-toggle-group">
+                  <div class="flex-between">
+                    <div>
+                      <strong class="input-label">Date Stamp</strong>
+                      <p class="input-sub">Classic digital-camera date</p>
+                    </div>
+                    <label class="switch">
+                      <input type="checkbox" id="toggle-date" checked>
+                      <span class="slider round"></span>
+                    </label>
+                  </div>
+                  <input type="text" id="custom-date-input" value="23 OCT 2026" class="mt-2 text-input-sm">
+                </div>
+              </div>
+
+            </div>
+          </aside>
+
+          <!-- CENTER COLUMN: LARGE LIVE POLAROID CANVAS -->
+          <main class="editor-center-canvas">
+            <div class="canvas-top-bar">
+              <div class="canvas-badge">
+                <span class="live-dot"></span> LIVE CANVAS
+              </div>
+              <h2 class="canvas-headline">Make it feel like yours.</h2>
+              <div class="canvas-zoom-pill">
+                <span id="canvas-zoom-val">100%</span>
+              </div>
+            </div>
+
+            <!-- Workspace Viewport with subtle grid background -->
+            <div class="canvas-viewport" id="canvas-viewport">
+              <div class="canvas-halo-glow"></div>
+
+              <!-- Draggable / Rotatable Polaroid Item Container -->
+              <div class="polaroid-canvas-item" id="polaroid-canvas-item">
+                <div class="washi-tape-overlay" id="washi-tape-accent"></div>
+
+                <div class="polaroid-render-card frame-classic" id="polaroid-card">
+                  <div class="polaroid-photo-container" id="photo-container">
+                    <canvas id="main-photo-canvas" width="600" height="600"></canvas>
+                    <div class="stickers-canvas-layer" id="stickers-canvas-layer"></div>
+                  </div>
+
+                  <div class="polaroid-chin-container" id="chin-container">
+                    <div class="caption-display-area" id="caption-display-area">
+                      <p class="caption-text font-handwritten" id="canvas-caption-text">the long way home — '24</p>
+                      <span class="date-stamp" id="canvas-date-stamp">23 OCT 2026</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="canvas-status-bar">
+              <span class="status-sparkle">✨ Your edits appear here instantly</span>
+              <button class="tilt-toggle-btn" id="btn-toggle-tilt" title="Toggle natural Polaroid tilt">
+                📐 Tilt: <span id="tilt-status">On</span>
+              </button>
+            </div>
+          </main>
+
+          <!-- RIGHT COLUMN: ADJUSTMENTS, FRAMES, ROTATION -->
+          <aside class="editor-right-panel">
+            <div class="right-panel-section">
+              <div class="flex-between">
+                <h3 class="section-title">Photo adjustments</h3>
+                <span class="section-hint">Subtle works best</span>
+              </div>
+
+              <!-- Brightness Slider -->
+              <div class="adjustment-item mt-3">
+                <div class="flex-between">
+                  <label for="slider-brightness" class="adj-label">Brightness</label>
+                  <span class="adj-val" id="val-brightness">100%</span>
+                </div>
+                <input type="range" id="slider-brightness" min="60" max="140" value="100" class="aesthetic-slider">
+              </div>
+
+              <!-- Contrast Slider -->
+              <div class="adjustment-item mt-3">
+                <div class="flex-between">
+                  <label for="slider-contrast" class="adj-label">Contrast</label>
+                  <span class="adj-val" id="val-contrast">100%</span>
+                </div>
+                <input type="range" id="slider-contrast" min="60" max="140" value="100" class="aesthetic-slider">
+              </div>
+
+              <!-- Rotation Controls -->
+              <div class="adjustment-item mt-3">
+                <span class="adj-label">Photo Rotation</span>
+                <div class="rotation-btn-group mt-1">
+                  <button class="btn btn-secondary btn-sm" id="btn-rotate-left">
+                    ↺ Rotate Left
+                  </button>
+                  <button class="btn btn-secondary btn-sm" id="btn-rotate-right">
+                    Rotate Right ↻
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="right-panel-section">
+              <h3 class="section-title">Frame style</h3>
+              <div class="frames-grid mt-2">
+                <button class="frame-card active" data-frame="frame-classic">
+                  <div class="frame-mini-preview preview-classic"></div>
+                  <span class="frame-card-name">Classic White</span>
+                  <span class="frame-check">✓</span>
+                </button>
+                <button class="frame-card" data-frame="frame-cream">
+                  <div class="frame-mini-preview preview-cream"></div>
+                  <span class="frame-card-name">Vintage Cream</span>
+                  <span class="frame-dot"></span>
+                </button>
+                <button class="frame-card" data-frame="frame-pink">
+                  <div class="frame-mini-preview preview-pink"></div>
+                  <span class="frame-card-name">Pink Blush</span>
+                  <span class="frame-dot"></span>
+                </button>
+                <button class="frame-card" data-frame="frame-scrapbook">
+                  <div class="frame-mini-preview preview-scrapbook"></div>
+                  <span class="frame-card-name">Scrapbook</span>
+                  <span class="frame-dot"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="right-panel-section">
+              <div class="flex-between">
+                <div>
+                  <h3 class="section-title">Image fit</h3>
+                  <span class="section-hint">Position inside frame</span>
+                </div>
+                <div class="toggle-pill-group">
+                  <button class="pill-btn active" id="btn-fit-fill">Fill</button>
+                  <button class="pill-btn" id="btn-fit-contain">Fit</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="right-panel-actions">
+              <div class="two-btn-row">
+                <button class="btn btn-secondary btn-block" id="btn-change-photo">
+                  Change Photo
+                </button>
+                <button class="btn-text-action" id="btn-reset-edits">
+                  ↺ Reset Edits
+                </button>
+              </div>
+
+              <button class="btn btn-primary btn-block btn-lg mt-3" id="btn-goto-preview">
+                ✨ Preview Polaroid
+              </button>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- BOTTOM TOOLBAR -->
+        <footer class="bottom-toolbar">
+          <div class="toolbar-left">
+            <button class="tool-btn" id="btn-undo" title="Undo last edit (Ctrl+Z)">↶ Undo</button>
+            <button class="tool-btn" id="btn-redo" title="Redo edit (Ctrl+Y)">↷ Redo</button>
+            <div class="tool-sep"></div>
+            <button class="tool-btn" id="btn-reset-everything" title="Reset everything to default">↺ Reset</button>
+          </div>
+          <div class="toolbar-center">
+            <button class="btn-hold-compare" id="btn-before-after">👁️ Hold for Before / After</button>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-primary btn-sm" id="btn-quick-preview">Save / Export 💾</button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ================= SCREEN 3: POLAROID PREVIEW & SAVE SCREEN ================= -->
+      <section class="screen screen-preview" id="screen-preview">
+        <div class="preview-container">
+          <div class="preview-showcase">
+            <div class="preview-halo-glow"></div>
+            <div class="preview-card-wrapper" id="preview-card-wrapper">
+              <canvas id="final-export-canvas" width="800" height="980" class="final-export-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="preview-details-panel">
+            <div class="preview-header">
+              <span class="preview-badge">READY TO SAVE</span>
+              <h2 class="preview-title">Your memory is ready 💗</h2>
+              <p class="preview-subtitle">Check the details below and download your high-resolution Polaroid keepsake.</p>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-row">
+                <span class="summary-label">Active Filter:</span>
+                <span class="summary-val" id="summary-filter">☀️ Golden Hour</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Frame Style:</span>
+                <span class="summary-val" id="summary-frame">Classic White</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Caption:</span>
+                <span class="summary-val" id="summary-caption">the long way home — '24</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Stickers Added:</span>
+                <span class="summary-val" id="summary-stickers">0 stickers</span>
+              </div>
+            </div>
+
+            <div class="format-choice-box">
+              <label class="input-label">Export Format</label>
+              <div class="format-pills">
+                <button class="format-pill active" data-format="png">
+                  <strong>PNG</strong>
+                  <span>Lossless Quality</span>
+                </button>
+                <button class="format-pill" data-format="jpg">
+                  <strong>JPG</strong>
+                  <span>Smaller File</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-action-buttons">
+              <button class="btn btn-primary btn-lg btn-block" id="btn-download-polaroid">
+                💾 Save Polaroid
+              </button>
+              <div class="secondary-actions-row mt-2">
+                <button class="btn btn-secondary btn-block" id="btn-edit-again">
+                  ✏️ Edit Again
+                </button>
+                <button class="btn btn-secondary btn-block" id="btn-create-another">
+                  📸 Create Another
+                </button>
+              </div>
+            </div>
+
+            <div class="project-info-chip">
+              <span>🐍 Built for Python Tkinter + Pillow + OpenCV mini project</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 4: COLLAGE FRAMES GALLERY ================= -->
+      <section class="screen screen-collage-gallery" id="screen-collage-gallery">
+        <div class="collage-gallery-container">
+          
+          <!-- Gallery Hero Header -->
+          <div class="collage-gallery-header">
+            <div class="hero-badge">
+              <span class="sparkle-icon">🎞️</span> PHOTO COLLAGE COLLECTION
+            </div>
+            <h2 class="gallery-title">Find Your Aesthetic ✨</h2>
+            <p class="gallery-subtitle">Turn your favorite moments into something unforgettable with 12 ready-made personalized collage frames.</p>
+
+            <!-- Search and Filter Bar -->
+            <div class="gallery-filter-bar">
+              <div class="gallery-search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="collage-search-input" placeholder="Search templates (e.g. vintage, coquette, travel, minimal)...">
+              </div>
+
+              <div class="gallery-category-pills">
+                <button class="cat-pill active" data-category="all">All (12)</button>
+                <button class="cat-pill" data-category="vintage">🎞️ Vintage</button>
+                <button class="cat-pill" data-category="cute">🎀 Cute</button>
+                <button class="cat-pill" data-category="minimal">🤎 Minimal</button>
+                <button class="cat-pill" data-category="scrapbook">✂️ Scrapbook</button>
+                <button class="cat-pill" data-category="friends">🫶 Friends</button>
+                <button class="cat-pill" data-category="travel">🌅 Travel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12 Ready-Made Collage Templates Grid -->
+          <div class="collage-templates-grid" id="collage-templates-grid">
+            <!-- Dynamically populated by app.js with live rendered previews -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= SCREEN 5: COLLAGE CUSTOMIZER & EDITOR ================= -->
+      <section class="screen screen-collage-editor" id="screen-collage-editor">
+        <div class="collage-editor-layout">
+
+          <!-- Left Controls Sidebar -->
+          <aside class="collage-left-panel">
+            <div class="collage-panel-tabs">
+              <button class="cpanel-tab active" data-tab="ctab-photos">📷 Photos</button>
+              <button class="cpanel-tab" data-tab="ctab-frame">🖼️ Frame</button>
+              <button class="cpanel-tab" data-tab="ctab-style">🎨 Style</button>
+              <button class="cpanel-tab" data-tab="ctab-text">✍️ Title</button>
+            </div>
+
+            <div class="cpanel-tab-content-wrapper">
+
+              <!-- TAB 1: PHOTOS & SLOTS -->
+              <div class="ctab-pane active" id="ctab-photos">
+                <div class="tab-header flex-between">
+                  <div>
+                    <h3 class="tab-title">Photo Slots</h3>
+                    <p class="tab-desc" id="collage-slots-desc">6 photo placeholders in this layout</p>
+                  </div>
+                  <button class="btn-text-action" id="btn-shuffle-collage-photos" title="Randomly shuffle photos">
+                    🎲 Shuffle
+                  </button>
+                </div>
+
+                <!-- Slot manager list -->
+                <div class="photo-slots-manager" id="photo-slots-manager"></div>
+
+                <!-- Quick Sample Photos Picker -->
+                <div class="sample-photos-picker mt-3">
+                  <span class="sub-label">Click sample photo to fill selected slot:</span>
+                  <div class="sample-thumbs-row" id="sample-thumbs-row"></div>
+                </div>
+
+                <div class="mt-3">
+                  <button class="btn btn-secondary btn-block" id="btn-add-custom-photo">
+                    📁 Upload Custom Photo
+                  </button>
+                </div>
+              </div>
+
+              <!-- TAB 2: FRAME & BORDER CUSTOMIZATION -->
+              <div class="ctab-pane" id="ctab-frame">
+                <div class="tab-header">
+                  <h3 class="tab-title">Frame & Mat Style</h3>
+                  <p class="tab-desc">Personalize your wall frame borders</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="input-label">Frame Material</label>
+                  <div class="frame-material-grid mt-2">
+                    <button class="material-btn active" data-material="natural-oak">
+                      <span class="mat-swatch swatch-oak"></span>
+                      <strong>Natural Oak</strong>
+                    </button>
+                    <button class="material-btn" data-material="modern-black">
+                      <span class="mat-swatch swatch-black"></span>
+                      <strong>Modern Black</strong>
+                    </button>
+                    <button class="material-btn" data-material="vintage-cream">
+                      <span class="mat-swatch swatch-cream"></span>
+                      <strong>Cream Mat</strong>
+                    </button>
+                    <button class="material-btn" data-material="coquette-blush">
+                      <span class="mat-swatch swatch-blush"></span>
+                      <strong>Coquette Blush</strong>
+                    </button>
+                    <button class="material-btn" data-material="scrapbook-kraft">
+                      <span class="mat-swatch swatch-kraft"></span>
+                      <strong>Scrapbook Kraft</strong>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Photo Gap Spacing -->
+                <div class="form-group mt-3">
+                  <div class="flex-between">
+                    <label for="slider-collage-gap" class="input-label">Photo Spacing (Gap)</label>
+                    <span class="range-val" id="val-collage-gap">12px</span>
+                  </div>
+                  <input type="range" id="slider-collage-gap" min="2" max="32" value="12" class="aesthetic-slider">
+                </div>
+
+                <!-- Outer Mat Border Width -->
+                <div class="form-group mt-3">
+                  <div class="flex-between">
+                    <label for="slider-collage-mat" class="input-label">Mat Border Padding</label>
+                    <span class="range-val" id="val-collage-mat">24px</span>
+                  </div>
+                  <input type="range" id="slider-collage-mat" min="8" max="48" value="24" class="aesthetic-slider">
+                </div>
+
+                <!-- Corner Radius -->
+                <div class="form-group mt-3">
+                  <div class="flex-between">
+                    <label for="slider-collage-radius" class="input-label">Photo Corner Radius</label>
+                    <span class="range-val" id="val-collage-radius">6px</span>
+                  </div>
+                  <input type="range" id="slider-collage-radius" min="0" max="24" value="6" class="aesthetic-slider">
+                </div>
+              </div>
+
+              <!-- TAB 3: CANVAS BACKGROUND COLOR & DECOR -->
+              <div class="ctab-pane" id="ctab-style">
+                <div class="tab-header">
+                  <h3 class="tab-title">Background & Accents</h3>
+                  <p class="tab-desc">Cozy tones inspired by Pinterest aesthetics</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="input-label">Frame Mat Backdrop</label>
+                  <div class="collage-bg-swatches mt-2">
+                    <button class="cbg-swatch active" data-bg="#FAF7F2" style="background: #FAF7F2;" title="Warm Ivory"></button>
+                    <button class="cbg-swatch" data-bg="#F4EFE6" style="background: #F4EFE6;" title="Linen Cream"></button>
+                    <button class="cbg-swatch" data-bg="#FCEEF1" style="background: #FCEEF1;" title="Blush Rose"></button>
+                    <button class="cbg-swatch" data-bg="#EBF2EB" style="background: #EBF2EB;" title="Sage Matcha"></button>
+                    <button class="cbg-swatch" data-bg="#ECE4D8" style="background: #ECE4D8;" title="Oatmeal"></button>
+                    <button class="cbg-swatch" data-bg="#28221E" style="background: #28221E;" title="Dark Charcoal"></button>
+                  </div>
+                </div>
+
+                <div class="form-group mt-3">
+                  <label class="input-label">Aesthetic Accents</label>
+                  <div class="accents-toggle-list mt-2">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="chk-collage-flowers" checked>
+                      <span>🌸 Delicate floral corners</span>
+                    </label>
+                    <label class="checkbox-label mt-1">
+                      <input type="checkbox" id="chk-collage-bows">
+                      <span>🎀 Coquette satin bows</span>
+                    </label>
+                    <label class="checkbox-label mt-1">
+                      <input type="checkbox" id="chk-collage-washi" checked>
+                      <span>✂️ Scrapbook washi tape</span>
+                    </label>
+                    <label class="checkbox-label mt-1">
+                      <input type="checkbox" id="chk-collage-stamps">
+                      <span>🏷️ Vintage postage stamp</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 4: TITLE & CAPTION -->
+              <div class="ctab-pane" id="ctab-text">
+                <div class="tab-header">
+                  <h3 class="tab-title">Collage Title</h3>
+                  <p class="tab-desc">Add a plaque heading or sentiment</p>
+                </div>
+
+                <div class="form-group">
+                  <label for="collage-title-input" class="input-label">Collage Title</label>
+                  <input type="text" id="collage-title-input" class="text-input-sm mt-1" value="Our Favorite Moments" placeholder="e.g. Summer in Paris">
+                </div>
+
+                <div class="form-group mt-2">
+                  <label for="collage-subtitle-input" class="input-label">Subtitle / Year</label>
+                  <input type="text" id="collage-subtitle-input" class="text-input-sm mt-1" value="MEMORIES • 2026" placeholder="e.g. 2026 • WITH LOVE">
+                </div>
+
+                <div class="form-group mt-3">
+                  <label class="input-label">Title Font Style</label>
+                  <div class="font-selector-pills mt-1">
+                    <button class="font-pill active" data-cfont="serif">
+                      <span class="font-sample-serif">Classic Serif</span>
+                    </button>
+                    <button class="font-pill" data-cfont="hand">
+                      <span class="font-sample-hand">Handwritten</span>
+                    </button>
+                    <button class="font-pill" data-cfont="sans">
+                      <span class="font-sample-sans">Modern Sans</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group mt-3">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="chk-show-title" checked>
+                    <span>Show title plaque on frame</span>
+                  </label>
+                </div>
+              </div>
+
+            </div>
+          </aside>
+
+          <!-- Center Live Collage Canvas -->
+          <main class="collage-center-canvas">
+            <div class="canvas-top-bar">
+              <div class="canvas-badge">
+                <span class="live-dot"></span> LIVE COLLAGE FRAME
+              </div>
+              <h2 class="canvas-headline" id="active-template-title">Pinterest Memories</h2>
+              <button class="btn btn-secondary btn-sm" id="btn-change-layout">
+                ↔️ Change Layout
+              </button>
+            </div>
+
+            <div class="collage-canvas-viewport" id="collage-canvas-viewport">
+              <div class="collage-frame-render-container" id="collage-frame-container">
+                <canvas id="collage-render-canvas" width="860" height="980"></canvas>
+              </div>
+            </div>
+
+            <div class="canvas-status-bar">
+              <span class="status-sparkle">💡 Click any photo on canvas to replace with a custom upload</span>
+              <button class="btn-text-action" id="btn-reset-collage">↺ Reset Layout</button>
+            </div>
+          </main>
+
+          <!-- Right Quick Actions Panel -->
+          <aside class="collage-right-panel">
+            <div class="right-panel-section">
+              <span class="preview-badge" id="collage-category-tag">VINTAGE SCRAPBOOK</span>
+              <h3 class="section-title mt-2" id="collage-summary-title">Pinterest Memories</h3>
+              <p class="section-hint mt-1" id="collage-summary-desc">Multi-photo wall arrangement with delicate mat borders, soft shadows, and floral corners.</p>
+
+              <div class="summary-card mt-3">
+                <div class="summary-row">
+                  <span class="summary-label">Photo Count:</span>
+                  <span class="summary-val" id="summary-slot-count">6 Photos</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Frame Style:</span>
+                  <span class="summary-val" id="summary-mat-name">Natural Oak</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-label">Aspect Ratio:</span>
+                  <span class="summary-val">Portrait (4:5)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="right-panel-actions mt-auto">
+              <button class="btn btn-secondary btn-block" id="btn-change-template-right">
+                Change Layout
+              </button>
+              <button class="btn btn-primary btn-block btn-lg mt-2" id="btn-goto-collage-preview">
+                ✨ Preview Collage
+              </button>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- Collage Bottom Bar -->
+        <footer class="bottom-toolbar">
+          <div class="toolbar-left">
+            <button class="tool-btn" id="btn-back-to-gallery">← Gallery</button>
+            <div class="tool-sep"></div>
+            <button class="tool-btn" id="btn-collage-shuffle">🎲 Shuffle Photos</button>
+          </div>
+          <div class="toolbar-center">
+            <span class="status-sparkle">Personalized Art Gallery Wall Frame</span>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-primary btn-sm" id="btn-save-collage-quick">
+              Save Collage 💾
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ================= SCREEN 6: COLLAGE PREVIEW & SAVE SCREEN ================= -->
+      <section class="screen screen-collage-preview" id="screen-collage-preview">
+        <div class="preview-container">
+          <!-- Final Framed Artwork on Wall -->
+          <div class="preview-showcase">
+            <div class="wall-frame-shadow-wrapper">
+              <canvas id="collage-final-canvas" width="860" height="980" class="final-export-canvas"></canvas>
+            </div>
+          </div>
+
+          <div class="preview-details-panel">
+            <div class="preview-header">
+              <span class="preview-badge">COLLAGE READY</span>
+              <h2 class="preview-title">A masterwork for your wall 🌷</h2>
+              <p class="preview-subtitle">Your personalized multi-photo collage is framed to perfection. Download it high-resolution or print it for your room.</p>
+            </div>
+
+            <div class="summary-card">
+              <div class="summary-row">
+                <span class="summary-label">Template:</span>
+                <span class="summary-val" id="cpreview-template-name">Pinterest Memories</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Photos Included:</span>
+                <span class="summary-val" id="cpreview-photos-count">6 Photos</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Frame Material:</span>
+                <span class="summary-val" id="cpreview-frame-style">Natural Oak</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Resolution:</span>
+                <span class="summary-val">High-Res 300 DPI Export</span>
+              </div>
+            </div>
+
+            <div class="format-choice-box">
+              <label class="input-label">Export Format</label>
+              <div class="format-pills">
+                <button class="format-pill active" data-cformat="png">
+                  <strong>PNG</strong>
+                  <span>Lossless Quality</span>
+                </button>
+                <button class="format-pill" data-cformat="jpg">
+                  <strong>JPG</strong>
+                  <span>Smaller File</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-action-buttons">
+              <button class="btn btn-primary btn-lg btn-block" id="btn-download-collage">
+                💾 Save Collage Frame
+              </button>
+              <div class="secondary-actions-row mt-2">
+                <button class="btn btn-secondary btn-block" id="btn-collage-edit-again">
+                  ✏️ Edit Again
+                </button>
+                <button class="btn btn-secondary btn-block" id="btn-collage-choose-another">
+                  🎞️ Choose Another
+                </button>
+              </div>
+            </div>
+
+            <div class="project-info-chip">
+              <span>🐍 Built for Python Tkinter + Pillow + OpenCV mini project</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAVE SUCCESS CELEBRATION MODAL -->
+      <div class="modal-overlay" id="save-success-modal">
+        <div class="modal-card">
+          <div class="modal-confetti" id="confetti-container"></div>
+          <div class="modal-emoji-bounce">🥹💗</div>
+          <h3 class="modal-title" id="modal-celebrate-title">It's a memory now!</h3>
+          <p class="modal-desc" id="modal-celebrate-desc">Your creation has been saved to your downloads in high resolution. Print it, scrap it, or send it to your bestie!</p>
+
+          <div class="modal-buttons">
+            <button class="btn btn-primary btn-block" id="modal-btn-another">
+              Create Another 📸
+            </button>
+            <button class="btn btn-secondary btn-block mt-2" id="modal-btn-close">
+              Back to View
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
